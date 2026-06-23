@@ -3,21 +3,112 @@
 @tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --gold: #C6973F;
+  --gold-light: #E8C97A;
+  --gold-muted: #A07830;
+  --ivory: #FFFFFF;
+  --warm: #FFFCE0;
+  --cream: #FFF8CC;
+  --charcoal: #1C1C1C;
+  --mist: #7A7060;
+  --border: rgba(198, 151, 63, 0.2);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  background: #FFFFFF;
+  color: var(--charcoal);
+  font-family: var(--font-inter), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Hide scrollbar but keep scroll */
+.scrollbar-hide::-webkit-scrollbar { display: none; }
+.scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* Gold shimmer button */
+@keyframes shimmer {
+  0%   { transform: translateX(-100%) skewX(-15deg); }
+  100% { transform: translateX(200%) skewX(-15deg); }
+}
+
+.shimmer-btn {
+  position: relative;
+  overflow: hidden;
+}
+
+.shimmer-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.25), transparent);
+  transform: translateX(-100%) skewX(-15deg);
+}
+
+.shimmer-btn:hover::after {
+  animation: shimmer 0.7s ease forwards;
+}
+
+/* Particle canvas */
+#particle-canvas {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.4;
+}
+
+/* ── Om Shanti gold shimmer text ── */
+@keyframes goldSweep {
+  0%   { background-position: 200% center; }
+  100% { background-position: -200% center; }
+}
+.text-gold-shimmer {
+  background: linear-gradient(
+    90deg,
+    #8B6914 0%,
+    #C6973F 18%,
+    #E8C97A 35%,
+    #FFF8CC 50%,
+    #E8C97A 65%,
+    #C6973F 82%,
+    #8B6914 100%
+  );
+  background-size: 300% auto;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: goldSweep 5s linear infinite;
+}
+
+/* ── Ambient glow pulse ── */
+@keyframes glowPulse {
+  0%, 100% { opacity: 0.08; }
+  50%       { opacity: 0.22; }
+}
+.glow-pulse {
+  animation: glowPulse 4s ease-in-out infinite;
+}
+
+/* ── Sparkle float ── */
+@keyframes sparkleFloat {
+  0%   { transform: translateY(0)   rotate(0deg)   scale(0); opacity: 0; }
+  15%  { opacity: 1; scale: 1; }
+  80%  { opacity: 0.6; }
+  100% { transform: translateY(-60px) rotate(180deg) scale(0.3); opacity: 0; }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 @layer utilities {
